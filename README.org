@@ -42,7 +42,7 @@ Pick the fact and its aggregation over the selected dimensions (~revenue~ and ~s
 And ... pres =Go=.
 
 #+DOWNLOADED: screenshot @ 2023-02-22 11:39:20
-[[http://doc/screenshot1.png]]
+[[file:doc/screenshot1.png]] 
 
 The query will be showed and a dataframe returned by it.
 The Pandas dataframe is available as a global ~df~ variable, so it can be used for further research.
