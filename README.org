@@ -39,7 +39,7 @@ For each dimension select the columns that you want to include in the query (all
 
 Pick the fact and its aggregation over the selected dimensions (~revenue~ and ~sum~ in the example below).
 
-And ... pres =Go=.
+And ... press =Go=.
 
 #+DOWNLOADED: screenshot @ 2023-02-22 11:39:20
 [[file:doc/screenshot1.png]] 
