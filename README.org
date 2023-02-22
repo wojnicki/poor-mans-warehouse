@@ -1,0 +1,80 @@
+* Poor Man's Warehouse
+
+This simple Jupyter Lab notebook illustrates how a data warehouse star model can be easily queried and visualised.
+Usually it is a part of /outflow/ for /Data Warehouses/.
+
+It works with [[https://www.postgresql.org/][Postgesql]] database.
+
+The dimension tables have to be referenced in the fact table with foreign keys.
+An example of such star schema is in [[file:example_warehouse.sql]].
+
+** Prerequisites
+
+Python requirements are given in [[file:requirements.txt]].
+To satisfy them issue:
+
+#+begin_src python
+pip3 install -r requirements.txt
+#+end_src
+
+** Manual
+
+*** Database connection
+
+Establish a database connection by configuring the following variables in the notebook (cell #3):
+
+#+begin_src python
+db_database = "wojnicki" # database name
+db_host = "localhost"    # database host
+db_user = "wojnicki"     # database username
+db_password = "wojnicki" # database passwd
+#+end_src
+
+Select a dimension from the pull down menu.
+They are expressed as a foreign key tuple: ~(fact schema, fact table, fact foreign key, dimension schema, dimension table, dimension primary key)~.
+
+The dimensions can be added (if there are more than one in the database) with =Add dimension= button. Similarly, the last dimension added can be removed with =Delete dimension= button.
+
+For each dimension select the columns that you want to include in the query (all columns are selected in the example below).
+
+Pick the fact and its aggregation over the selected dimensions (~revenue~ and ~sum~ in the example below).
+
+And ... pres =Go=.
+
+#+DOWNLOADED: screenshot @ 2023-02-22 11:39:20
+[[file:doc/screenshot1.png]]
+
+The query will be showed and a dataframe returned by it.
+The Pandas dataframe is available as a global ~df~ variable, so it can be used for further research.
+
+#+begin_src sql
+SELECT sum ( revenue ), public.time.year,public.time.month,public.time.day,public.location.zip,public.location.country,public.location.city FROM public.time,public.location,public.sales WHERE public.sales.time_id=public.time.time_id AND public.sales.location_id=public.location.location_id GROUP BY public.time.year,public.time.month,public.time.day,public.location.zip,public.location.country,public.location.city ORDER BY public.time.year,public.time.month,public.time.day,public.location.zip,public.location.country,public.location.city;
+#+end_src
+
+
+|    | revenue | public.time.year | public.time.month | public.time.day | public.location.zip | public.location.country | public.location.city |
+|----+---------+------------------+-------------------+-----------------+---------------------+-------------------------+----------------------|
+| 0  | 20.00   | 2020             | 1                 | 1               | 00001               | Poland                  | Warszawa             |
+| 1  | 60.00   | 2020             | 1                 | 1               | 30059               | Poland                  | Kraków               |
+| 2  | 90.00   | 2020             | 1                 | 1               | 30340               | Poland                  | Kraków               |
+| 3  | 30.00   | 2020             | 1                 | 1               | 31341               | USA                     | St.Louis             |
+| 4  | 90.00   | 2020             | 1                 | 2               | 30059               | Poland                  | Kraków               |
+| 5  | 40.00   | 2020             | 1                 | 2               | 30340               | Poland                  | Kraków               |
+| 6  | 60.00   | 2020             | 1                 | 2               | 31341               | USA                     | St.Louis             |
+| 7  | 70.00   | 2020             | 1                 | 5               | 31341               | USA                     | St.Louis             |
+| 8  | 80.00   | 2020             | 1                 | 7               | 30059               | Poland                  | Kraków               |
+| 9  | 30.00   | 2020             | 1                 | 7               | 31341               | USA                     | St.Louis             |
+| 10 | 80.00   | 2020             | 3                 | 8               | 31341               | USA                     | St.Louis             |
+| 11 | 90.00   | 2020             | 3                 | 9               | 31341               | USA                     | St.Louis             |
+
+
+To visualize to outcome in a cube-like way there is an interactive pivot table available, as it is showed below.
+
+
+#+DOWNLOADED: screenshot @ 2023-02-22 11:55:31
+[[file:doc/screenshot2.png]]
+
+
+
+
+
