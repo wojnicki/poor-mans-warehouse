@@ -1,4 +1,4 @@
-* Poor Man's Warehouse
+* Poor Man's Data Warehouse
 
 This simple Jupyter Lab notebook illustrates how a data warehouse star model can be easily queried and visualised.
 Usually it is a part of /outflow/ for /Data Warehouses/.
